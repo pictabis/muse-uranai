@@ -1,85 +1,85 @@
-/* 色は結果ページ「占い札」と同じ。景色の動きは、1問ごとの変化（.it / .fade / --n）と、置いた物のゆれの2種類 */
-:root { color-scheme: dark; --bg: #0A1633; --fg: #F3E6D2; --dim: #B9C3CF; --accent: #EBAE7E; --line: #3A5078;
+/* 問いと2枚の札で部屋をはさむ。色は結果ページ「占い札」と同じ紺・橙・生成り */
+:root { color-scheme: dark; --bg: #0A1633; --fg: #F3E6D2; --dim: #B9C3CF; --accent: #EBAE7E; --ink: #0A1633;
   --min: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.8; word-break: auto-phrase;
   font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+#stage { min-height: 100vh; max-width: 1180px; margin: 0 auto; padding: 20px 16px 32px; display: grid; gap: 14px 16px; align-content: center; justify-items: center;
+  grid-template: "top top" auto "room room" auto "right left" auto "bottom bottom" auto / 1fr 1fr; }
+#top { grid-area: top; text-align: center; } #room { grid-area: room; } #left { grid-area: left; } #right { grid-area: right; } #bottom { grid-area: bottom; }
+#left:empty, #right:empty, #bottom:empty { display: none; }
 
-#view { position: relative; }
-#scene { display: block; width: min(100%, 64vh); margin: 0 auto; aspect-ratio: 4 / 3; --n: 0; }
-#caption { margin: 0; min-height: 52px; padding: 10px 16px; text-align: center; font: 600 18px/32px var(--min); background: var(--bg); }
+h1, h2, h3, #line, .fuda, .whose, .lead { font-family: var(--min); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 42px; line-height: 1.4; }
+h2 { font-size: 24px; line-height: 1.5; }
+h3 { font-size: 18px; margin-bottom: 8px; }
+.lead, .whose { font-size: 19px; }
+.count, .note { color: var(--dim); font-size: 14px; }
+.type { font-size: min(46px, 11.4vw); line-height: 1.3; }
 
-#panel { padding: 8px 20px 40px; max-width: 520px; margin: 0 auto; }
-#panel p { margin: 0 0 14px; }
-h1, h2, h3 { font-family: var(--min); margin: 0 0 12px; line-height: 1.45; }
-h1:focus, h2:focus { outline: none; }
-h1 { font-size: 40px; }
-h2 { font-size: 25px; }
-h3 { font-size: 18px; margin-top: 28px; }
-.lead { font-size: 19px; }
-.count, .sub, .traits, .note, small { color: var(--dim); }
-.count { font-variant-numeric: tabular-nums; }
-.note { font-size: 14px; }
-small { display: block; font-size: 14px; }
-button { display: block; width: 100%; min-height: 56px; margin: 0 0 12px; padding: 12px 18px; border-radius: 12px;
-  font: inherit; font-size: 17px; line-height: 1.5; cursor: pointer; }
-.choice { text-align: left; background: #16284F; color: var(--fg); border: 2px solid var(--line); }
-.choice:hover { border-color: var(--accent); }
-.main { background: var(--accent); color: var(--bg); border: 2px solid var(--accent); font-weight: 700; }
-button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-.picked { font-size: 20px; font-weight: 700; }
-#panel .picked { margin-bottom: 24px; }
-.type { font-size: 44px; }
-.axes { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 20px 0; }
-.axes dd { margin: 0; display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
-.dots { display: flex; gap: 8px; }
-.dots i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--accent); }
-.dots .fill { background: var(--accent); }
-.answers { margin: 0 0 24px; padding-left: 1.6em; }
-.answers li { margin-bottom: 10px; color: var(--dim); }
-.answers b { display: block; color: var(--fg); }
+#room { margin: 0; width: min(100%, 78vh); }
+#scene { display: block; width: 100%; border: 8px solid var(--fg); }
+#line { min-height: 40px; padding-top: 10px; text-align: center; font-weight: 600; font-size: 19px; line-height: 30px; }
 
-/* 1問ごとの変化 */
-.sun { transform: translateY(calc(var(--n) * 240px)); transition: transform 1.8s ease-in-out; }
-.night { opacity: calc(var(--n) * .74); transition: opacity 1.8s; }
-.stars { opacity: calc(var(--n) * 1.5 - .5); transition: opacity 1.8s; }
-.it, .fade { opacity: 0; transition: opacity .7s; }
-.fade.on { opacity: 1; }
-.it.on { opacity: 1; }
-.it.on > * { transform-box: fill-box; }
+/* 札。縦書きの紙を選ぶ */
+.fuda { writing-mode: vertical-rl; height: 240px; width: 104px; padding: 20px 10px; display: grid; align-content: center; justify-content: center;
+  background: var(--fg); color: var(--ink); border: 0; outline: 2px solid var(--accent); outline-offset: -8px; border-radius: 3px;
+  font-size: 19px; font-weight: 600; line-height: 1.6; text-align: start; cursor: pointer; animation: deal .45s ease-out both; transition: transform .2s; }
+#left .fuda { animation-delay: .08s; }
+.fuda:hover { transform: translateY(-8px); }
+@keyframes deal { from { opacity: 0; translate: 0 26px; } }
 
-/* 置いた物のゆれ */
-@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-@keyframes bob { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
-@keyframes waves { from { transform: translateX(-12px); } to { transform: translateX(14px); } }
-@keyframes twinkle { from { transform: scale(.8); } to { transform: scale(1.12); } }
-@keyframes burst { 0% { transform: scale(.15); opacity: 0; } 25% { opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
-@keyframes ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
-@keyframes glide { from { transform: translate(-34px, 14px) rotate(4deg); } to { transform: translate(34px, -14px) rotate(-5deg); } }
-@keyframes sail { from { transform: translateX(-14px); } to { transform: translateX(110px); } }
-@keyframes fish { from { transform: translateX(-46px); } to { transform: translateX(48px); } }
+#bottom { width: min(100%, 560px); display: grid; gap: 14px; }
+.go, .plain, input { font: inherit; font-size: 17px; min-height: 54px; padding: 10px 18px; border-radius: 3px; width: 100%; }
+.go { background: var(--accent); color: var(--ink); border: 0; font-weight: 700; cursor: pointer; }
+.plain { background: transparent; color: var(--fg); border: 1px solid var(--dim); cursor: pointer; }
+input { background: var(--fg); color: var(--ink); border: 0; text-align: center; }
+input::placeholder { color: #5B6680; }
+:is(button, input, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.result #bottom { width: min(100%, 780px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; }
+.result #room { width: min(100%, 62vh); }
+.result details, .result .plain { grid-column: 1 / -1; }
+ul, ol { margin: 0; padding: 0; } ul { list-style: none; } ol { padding-left: 1.7em; }
+.scales li { display: grid; grid-template-columns: 4.5em 1fr 4.5em; gap: 12px; align-items: center; min-height: 40px; color: var(--dim); }
+.scales span:first-child { text-align: right; }
+.scales .near { color: var(--fg); font-weight: 700; }
+.scales i { position: relative; height: 2px; background: var(--dim); }
+.scales i::after { content: ""; position: absolute; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--accent); }
+.at1::after { left: 4%; } .at2::after { left: 35%; } .at3::after { left: 65%; } .at4::after { left: 96%; }
+.today li { line-height: 40px; }
+summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+ol li { margin-bottom: 10px; color: var(--dim); } ol b { display: block; color: var(--fg); }
+
+/* 部屋の変化 */
+.it, .fade { opacity: 0; transition: opacity .5s .35s, translate .5s .35s ease-out; }
+.it { translate: 0 -22px; }
+.on { opacity: 1; translate: none; }
+#muse { transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.door { transform-origin: 52px 0; transition: transform .7s .35s; } .ajar .door { transform: scaleX(.62); }
+.lampglow { transition: opacity .8s; } .dim .lampglow { opacity: .2; }
+@keyframes bob { from { transform: translateY(7px); } to { transform: translateY(-9px); } }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
+@keyframes rain { from { transform: translate(0, 0); } to { transform: translate(-28px, 70px); } }
 @keyframes steam { from { transform: translateY(5px); opacity: .9; } to { transform: translateY(-9px); opacity: .15; } }
-.muse { animation: bob 2.6s ease-in-out infinite alternate; }
-.waves { animation: waves 3.4s ease-in-out infinite alternate; }
-.on .swing { transform-origin: 50% 0; animation: swing 2.2s ease-in-out infinite alternate; }
-.on .quick { animation-duration: .9s; }
-.on .twinkle { transform-origin: center; animation: twinkle 1.5s ease-in-out infinite alternate; }
-.on .burst { transform-origin: center; animation: burst 2.8s ease-out infinite; }
-.on .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.8s ease-out infinite; }
-.on .late { animation-delay: 1.4s; }
-.on .glide { animation: glide 3s ease-in-out infinite alternate; }
-.on .sail { animation: sail 9s ease-in-out infinite alternate; }
-.on .fish { animation: fish 4s ease-in-out infinite alternate; }
+.bob { animation: bob 2.4s ease-in-out infinite alternate; }
+.on .twinkle { animation: twinkle 1.4s ease-in-out infinite alternate; }
+.on .rain { animation: rain .55s linear infinite; }
 .on .steam { animation: steam 2s ease-out infinite; }
-.on .sway { transform-origin: 50% 100%; animation: swing 3s ease-in-out infinite alternate; }
+.on :is(.sway, .swing, .pendulum) { transform-box: fill-box; animation: swing 2.4s ease-in-out infinite alternate; }
+.on .sway { transform-origin: 50% 100%; } .on :is(.swing, .pendulum) { transform-origin: 50% 0; }
+.on .pendulum { animation: swing 1s ease-in-out infinite alternate; rotate: 0deg; }
 
-/* 横に広い画面は、左に景色・右に問い。3:2 より縦に長いと景色の左右が切れるので、上下に並べる */
-@media (min-width: 860px) and (min-aspect-ratio: 3 / 2) {
-  body { display: grid; grid-template-columns: 57% 1fr; height: 100vh; overflow: hidden; }
-  #view { height: 100vh; }
-  #scene { width: 100%; height: 100%; aspect-ratio: auto; }
-  #caption { position: absolute; inset: auto 0 0; padding: 14px 16px; font-size: 22px; }
-  #caption:empty { display: none; }
-  #panel { width: 100%; padding: 40px; margin: auto; max-height: 100vh; overflow-y: auto; }
+/* 広い画面は、部屋の左右に札を置く。縦書きに合わせて1つ目が右 */
+@media (min-width: 900px) {
+  #stage { grid-template: "top top top" auto "left room right" auto "bottom bottom bottom" auto / minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+  #stage.ask #left { grid-area: right; } #stage.ask #right { grid-area: left; }
+  #room { width: min(760px, 94vh); }
+  .intro #room { width: min(620px, 72vh); }
+  .result #room { width: min(560px, 62vh); }
+  h2 { font-size: 30px; } .type { font-size: 56px; }
+  .fuda { height: 330px; width: 132px; font-size: 23px; }
 }
-@media (prefers-reduced-motion: reduce) { #scene *, #scene { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
