@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- 試験公開のあいだは検索に載せない。本公開のときに外す -->
+<meta name="robots" content="noindex">
+<!-- 外部との通信をブラウザの側で止める。「どこにも送りません」を仕組みで守る。フォントも端末のものだけを使う -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Muse占い</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view">
+<svg id="scene" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="水辺の家の縁側に、人と小さな灯りが並んでいる夕暮れの景色">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E3D6E"/><stop offset=".55" stop-color="#8294A8"/><stop offset="1" stop-color="#EBAE7E"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98B6A"/><stop offset=".5" stop-color="#4E6485"/><stop offset="1" stop-color="#1E3D6E"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+    <clipPath id="above"><rect width="800" height="430"/></clipPath>
+  </defs>
+
+  <!-- 空と日 -->
+  <rect width="800" height="432" fill="url(#sky)"/>
+  <g clip-path="url(#above)"><circle class="sun" cx="560" cy="300" r="105" fill="#E66C27"/></g>
+  <rect class="night" width="800" height="432" fill="#0A1633"/>
+  <g class="stars" fill="#F3E6D2">
+    <circle cx="90" cy="180" r="2.5"/><circle cx="190" cy="250" r="2"/><circle cx="330" cy="150" r="2.5"/><circle cx="400" cy="270" r="2"/>
+    <circle cx="560" cy="170" r="2"/><circle cx="640" cy="250" r="2.5"/><circle cx="730" cy="160" r="2.5"/><circle cx="700" cy="310" r="2"/><circle cx="60" cy="300" r="2"/>
+  </g>
+  <path d="M430 432 Q520 385 610 408 Q700 370 800 398 V432Z" fill="#22365F"/>
+
+  <!-- 7b 一番星 -->
+  <g transform="translate(470 195)" data-on="7b" class="it"><g class="twinkle"><circle r="46" fill="url(#glow)"/><path d="M0-30 6-6 30 0 6 6 0 30-6 6-30 0-6-6Z" fill="#FFF3DC"/></g></g>
+  <!-- 9b 花火 -->
+  <g transform="translate(250 225)" data-on="9b" class="it"><g class="burst" stroke-width="7" stroke-linecap="round">
+    <path stroke="#F08A4B" d="M0-32V-78M0 32V78M32 0H78M-32 0H-78"/><path stroke="#F3E6D2" d="M23-23 55-55M23 23 55 55M-23-23-55-55M-23 23-55 55"/></g></g>
+  <!-- 9a 紙飛行機 -->
+  <g transform="translate(300 235)" data-on="9a" class="it"><g class="glide"><path d="M-52-14 50-34-6 30-14 6Z" fill="#F3E6D2"/><path d="M50-34-14 6-6 30Z" fill="#B9C3CF"/></g></g>
+  <!-- 6b 鐘 -->
+  <g transform="translate(700 400)" data-on="6b" class="it"><g fill="none" stroke="#F3E6D2" stroke-width="4"><circle class="ring" r="26"/><circle class="ring late" r="26"/></g>
+    <path d="M-40-24 0-50 40-24ZM-28-24H-20V22H-28ZM20-24H28V22H20Z" fill="#0A1633"/><path class="swing" d="M-11 8Q-11-20 0-20 11-20 11 8Z" fill="#EBAE7E"/></g>
+
+  <!-- 水 -->
+  <rect y="430" width="800" height="190" fill="url(#sea)"/>
+  <rect class="night" y="430" width="800" height="190" fill="#0A1633"/>
+  <g class="waves" stroke="#F3E6D2" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M500 452h70M590 470h50M470 486h44M560 502h80M690 456h60M680 494h40"/></g>
+  <!-- 5b 澄んだ水 -->
+  <g transform="translate(545 540)" data-on="5b" class="it"><ellipse rx="105" ry="32" fill="#9CC4CC" opacity=".55"/><g fill="#F3E6D2"><ellipse cx="-62" cy="12" rx="15" ry="8"/><ellipse cx="-30" cy="18" rx="10" ry="6" fill="#EBAE7E"/><ellipse cx="62" cy="13" rx="13" ry="7"/></g>
+    <g class="fish"><path d="M-22 0Q0-15 20 0 0 15-22 0ZM-18 0-36-10V10Z" fill="#E66C27"/></g></g>
+  <!-- 8b 小舟 -->
+  <g transform="translate(470 478)" data-on="8b" class="it"><g class="sail"><path d="M-46 0H46L32 22H-32Z" fill="#0A1633"/><path d="M-2-6V-62L32-6Z" fill="#F3E6D2"/><path d="M-8-6V-48L-28-6Z" fill="#EBAE7E"/></g></g>
+  <!-- 橋（最初から板が1枚抜けている） -->
+  <g transform="translate(715 560)"><path d="M-68-26H100M-68 0H100" stroke="#0A1633" stroke-width="7"/><g fill="#B98A64"><path d="M-66-10h26v22h-26ZM-36-10h26v22h-26ZM24-10h26v22H24ZM54-10h30v22H54Z"/></g><path d="M-62-30V44M66-30V44" stroke="#0A1633" stroke-width="8"/>
+    <g data-on="4b" class="it"><rect x="-6" y="-13" width="27" height="28" fill="#F08A4B"/></g></g>
+
+  <!-- 手前の岸 -->
+  <path d="M0 585H440Q480 600 520 604 L800 592V800H0Z" fill="#16284F"/>
+  <path d="M455 612Q540 650 610 700 T700 800H520Q520 700 430 640Z" fill="#2A4270"/>
+
+  <!-- 家 -->
+  <g>
+    <rect x="40" y="410" width="215" height="185" fill="#2A4270"/>
+    <path d="M10 415 70 335H235L300 400H455L462 418H10Z" fill="#0A1633"/>
+    <rect x="440" y="415" width="10" height="180" fill="#0A1633"/>
+    <rect x="80" y="450" width="80" height="74" fill="#FFD08A"/>
+    <g data-on="1a" class="fade"><rect x="80" y="450" width="80" height="74" fill="#14234A"/></g>
+    <path d="M120 450v74M80 487h80" stroke="#0A1633" stroke-width="5"/>
+    <rect x="188" y="455" width="56" height="140" fill="#0F1F42"/>
+    <g data-on="2b" class="fade"><rect x="222" y="455" width="22" height="140" fill="#FFD08A"/><path d="M222 595H244L300 660H225Z" fill="#FFD08A" opacity=".35"/></g>
+    <rect x="255" y="585" width="205" height="16" fill="#B98A64"/><path d="M270 601v24M445 601v24" stroke="#0A1633" stroke-width="9"/>
+  </g>
+  <!-- 5a 提灯 -->
+  <g transform="translate(412 418)" data-on="5a" class="it top"><g class="swing"><circle cy="36" r="52" fill="url(#glow)"/><path d="M0 0V12" stroke="#0A1633" stroke-width="4"/><ellipse cy="36" rx="20" ry="25" fill="#F08A4B"/><path d="M-18 28H18M-18 44H18" stroke="#B9501C" stroke-width="3"/><path d="M-10 12H10M-10 60H10" stroke="#0A1633" stroke-width="6"/></g></g>
+  <!-- 6a 風鈴 -->
+  <g transform="translate(290 418)" data-on="6a" class="it top"><g class="swing quick"><path d="M0 0V74" stroke="#F3E6D2" stroke-width="3"/><path d="M-19 32Q-19 8 0 8 19 8 19 32Z" fill="#9CC4CC"/><rect x="-8" y="52" width="16" height="36" fill="#F3E6D2"/></g></g>
+
+  <!-- 縁側の人と、Muse の灯り -->
+  <g fill="#0A1633" stroke="#EBAE7E" stroke-width="2.5" stroke-opacity=".75"><circle cx="338" cy="508" r="21"/><path d="M306 587Q304 530 338 530 372 530 370 587Z"/></g>
+  <g class="muse"><circle cx="398" cy="545" r="52" fill="url(#glow)"/><circle cx="398" cy="545" r="15" fill="#FFF3DC"/></g>
+  <!-- 1b 湯のみ -->
+  <g transform="translate(286 585)" data-on="1b" class="it"><g class="steam" fill="none" stroke="#F3E6D2" stroke-width="3" stroke-linecap="round"><path d="M-12-32q-6-9 0-17t0-15M18-32q-6-9 0-17t0-15"/></g><path d="M-23-25H-2L-5 0H-20Z" fill="#F3E6D2"/><path d="M7-25H28L25 0H10Z" fill="#F08A4B"/></g>
+  <!-- 2a 傘 -->
+  <g transform="translate(176 597)" data-on="2a" class="it"><g transform="rotate(9)"><path d="M0-112V0" stroke="#F3E6D2" stroke-width="5"/><path d="M0-104 14-22H-14Z" fill="#E66C27"/><path d="M0 0q0 11-11 9" fill="none" stroke="#F3E6D2" stroke-width="5" stroke-linecap="round"/></g></g>
+  <!-- 4a 花 -->
+  <g transform="translate(130 675)" data-on="4a" class="it"><g class="sway"><path d="M-66 14V-18M-26 14V-34M14 14V-16M54 14V-32" stroke="#6E9A86" stroke-width="5"/>
+    <g fill="#F08A4B"><circle cx="-66" cy="-24" r="13"/><circle cx="14" cy="-22" r="13"/></g><g fill="#F3E6D2"><circle cx="-26" cy="-40" r="14"/><circle cx="54" cy="-38" r="14"/></g><g fill="#0A1633"><circle cx="-66" cy="-24" r="4"/><circle cx="14" cy="-22" r="4"/><circle cx="-26" cy="-40" r="4"/><circle cx="54" cy="-38" r="4"/></g></g></g>
+  <!-- 3b 足あと -->
+  <g transform="translate(535 668)" data-on="3b" class="it"><g fill="#F3E6D2"><ellipse cx="-58" cy="-28" rx="11" ry="6"/><ellipse cx="-28" cy="-16" rx="11" ry="6"/><ellipse cx="-4" cy="2" rx="11" ry="6"/><ellipse cx="20" cy="20" rx="11" ry="6"/></g><g fill="#F08A4B"><ellipse cx="-40" cy="-40" rx="9" ry="5"/><ellipse cx="-8" cy="-28" rx="9" ry="5"/><ellipse cx="18" cy="-12" rx="9" ry="5"/><ellipse cx="42" cy="6" rx="9" ry="5"/></g></g>
+  <!-- 3a 柵 -->
+  <g transform="translate(552 690)" data-on="3a" class="it"><path d="M-62-34H62M-62-12H62" stroke="#EBAE7E" stroke-width="9"/><path d="M-48-52V10M0-52V10M48-52V10" stroke="#F3E6D2" stroke-width="11"/></g>
+  <!-- 7a 分かれ道の札 -->
+  <g transform="translate(682 690)" data-on="7a" class="it"><path d="M0-92V8" stroke="#B98A64" stroke-width="9"/><path d="M-6-90H44L58-76 44-62H-6Z" fill="#F3E6D2"/><path d="M6-54H-44L-58-40-44-26H6Z" fill="#F08A4B"/></g>
+  <!-- 8a 猫 -->
+  <g transform="translate(400 688)" data-on="8a" class="it"><path class="tail" d="M24-4Q52-6 46-36" fill="none" stroke="#F3E6D2" stroke-width="9" stroke-linecap="round"/><path d="M-24 0Q-26-44 0-46 28-44 28 0Z" fill="#F3E6D2"/><circle cy="-56" r="21" fill="#F3E6D2"/><path d="M-20-62-18-88-3-74ZM20-62 18-88 3-74Z" fill="#F3E6D2"/><g fill="#0A1633"><circle cx="-8" cy="-60" r="3.4"/><circle cx="8" cy="-60" r="3.4"/><path d="M-3-52H3L0-48Z"/></g></g>
+</svg>
+<p id="caption" role="status"></p>
+</div>
+<main id="panel"></main>
+<script src="../r/parse.js"></script>
+<script src="shindan.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
